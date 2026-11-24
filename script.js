@@ -1,17 +1,10 @@
 /* =====================================================
-   Alcans Telecom - script.js
-   JavaScript puro (sem bibliotecas ou frameworks).
-   Usado nas cinco páginas: index, planos, historia, faq e contato.
-
    Índice:
    1. Indicar a página atual no menu (acessibilidade)
    2. Perguntas Frequentes: manter uma resposta aberta por vez
    3. Rodapé: ano atual
    4. Menu em telas pequenas
    5. Inicialização
-
-   Este arquivo não altera cores, fontes, tamanhos, espaçamentos
-   nem animações: apenas atributos e comportamento.
    ===================================================== */
 
 (function () {
