@@ -10,13 +10,9 @@
 (function () {
     'use strict';
 
-    /* ---------- 1. Página atual no menu ----------
-       Marca com aria-current="page" o link do menu e do rodapé que
-       aponta para a página aberta. Leitores de tela passam a anunciar
-       "página atual". O CSS atual não estiliza esse atributo, portanto
-       nada muda visualmente. */
+    /* ---------- 1. Página atual no menu ---------- */
     function marcarPaginaAtual() {
-        // Nome do arquivo da página aberta (ex.: "planos.html").
+        // Nome do arquivo da página aberta.
         // Se o endereço terminar em "/", considera a página inicial.
         var arquivo = window.location.pathname.split('/').pop() || 'index.html';
 
@@ -29,12 +25,7 @@
         });
     }
 
-    /* ---------- 2. Perguntas Frequentes ----------
-       Cada pergunta já abre e fecha sozinha (elemento <details>).
-       Aqui acrescentamos apenas um comportamento: ao abrir uma resposta,
-       as outras se fecham, mantendo a lista organizada.
-       Para voltar ao comportamento original (várias abertas ao mesmo
-       tempo), basta trocar a constante abaixo para false. */
+    /* ---------- 2. Perguntas Frequentes ---------- */
     var UMA_RESPOSTA_POR_VEZ = true;
 
     function configurarFaq() {
@@ -52,8 +43,6 @@
                 return;
             }
 
-            // Escuta o clique no título da pergunta (funciona em todos os
-            // navegadores, inclusive por teclado: Enter e Espaço geram clique).
             titulo.addEventListener('click', function () {
                 // Fecha todas as outras perguntas antes de o navegador
                 // abrir ou fechar a pergunta clicada.
@@ -74,9 +63,6 @@
         });
     }
 
-    /* Ao fechar uma resposta que estava acima, a página "sobe" e a pergunta
-       clicada pode ficar escondida atrás do cabeçalho fixo. Esta função
-       rola a página só o necessário para ela continuar visível. */
     function garantirPerguntaVisivel(pergunta) {
         var cabecalho = document.querySelector('.header');
         var alturaCabecalho = cabecalho ? cabecalho.offsetHeight : 0;
@@ -94,10 +80,7 @@
         }
     }
 
-    /* ---------- 3. Rodapé: ano atual ----------
-       O rodapé traz "© 2026 Alcans Telecom...". O ano passa a ser lido da
-       data do dispositivo, evitando que fique desatualizado.
-       O texto continua igual e apenas o número é substituído. */
+    /* ---------- 3. Rodapé: ano atual ---------- */
     function atualizarAnoDoRodape() {
         var texto = document.querySelector('.footer-bottom p');
 
@@ -109,14 +92,7 @@
         texto.textContent = texto.textContent.replace(/\b\d{4}\b/, anoAtual);
     }
 
-    /* ---------- 4. Menu em telas pequenas ----------
-       No celular os cinco links ficam espremidos em uma única linha e os
-       nomes quebram ("Planos / de / Internet"). Esta função acrescenta,
-       só para telas pequenas, uma regra que permite ao menu passar para
-       uma segunda linha e mantém cada nome inteiro em uma linha.
-       - Não altera o main.css nem o HTML: a regra é criada aqui, via JS.
-       - Cores, fontes, tamanhos e espaços entre os links continuam iguais.
-       - Em telas maiores que 900 px nada muda. */
+    /* ---------- 4. Menu em telas pequenas ---------- */
     function ajustarMenuEmTelasPequenas() {
         // Evita criar a regra duas vezes.
         if (document.getElementById('ajuste-menu-celular')) {
@@ -137,10 +113,7 @@
         document.head.appendChild(estilo);
     }
 
-    /* ---------- 5. Inicialização ----------
-       Com o atributo "defer" na tag <script>, o HTML já está carregado
-       quando este código roda. Mesmo assim, se for chamado antes,
-       aguarda o carregamento do documento. */
+    /* ---------- 5. Inicialização ----------*/
     function iniciar() {
         marcarPaginaAtual();
         configurarFaq();
